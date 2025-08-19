@@ -1,0 +1,50 @@
+"use client"; // 让这个页面支持交互（React Hooks）
+
+import { useState } from "react";
+
+export default function ChecklistPage() {
+  // 初始清单
+  const [items, setItems] = useState([
+    { name: "水（1人3日分 2L×3本）", checked: false },
+    { name: "非常食（乾パン・缶詰・レトルト食品など）", checked: false },
+    { name: "懐中電灯", checked: false },
+    { name: "モバイルバッテリー", checked: false },
+    { name: "救急セット", checked: false },
+    { name: "常備薬", checked: false },
+    { name: "マスク・消毒液", checked: false },
+    { name: "タオル・衣類", checked: false },
+    { name: "現金（小銭含む）", checked: false },
+    { name: "ラジオ（電池式）", checked: false },
+  ]);
+
+  // 点击切换选中状态
+  const toggleItem = (index: number) => {
+    const newItems = [...items];
+    newItems[index].checked = !newItems[index].checked;
+    setItems(newItems);
+  };
+
+  return (
+    <main className="min-h-screen bg-gray-100 p-8">
+      <h1 className="text-3xl font-bold mb-6">防災チェックリスト</h1>
+      <p className="mb-4 text-gray-600">
+        ✅ 準備できた物にチェックを入れてください。
+      </p>
+
+      <ul className="space-y-3">
+        {items.map((item, index) => (
+          <li
+            key={index}
+            onClick={() => toggleItem(index)}
+            className={`p-4 rounded-lg shadow cursor-pointer flex justify-between items-center ${
+              item.checked ? "bg-green-100" : "bg-red-100"
+            }`}
+          >
+            <span>{item.name}</span>
+            <span className="text-xl">{item.checked ? "✅" : "❌"}</span>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
